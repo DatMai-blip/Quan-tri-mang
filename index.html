@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị CSDL Thiết Bị Mạng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        🗄️ Hệ Quản Trị CSDL Thiết Bị Mạng & IP
+    </header>
+
+    <div class="container">
+        <aside>
+            <h3>Cấu trúc CSDL</h3>
+            <div class="db-tree">
+                
+                <div class="db-category">1. Master Data</div>
+                <details>
+                    <summary>📄 DEVICE_TYPE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> device_type_id</li>
+                        <li>type_name</li>
+                        <li>description</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 VENDOR</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> vendor_id</li>
+                        <li>vendor_name</li>
+                        <li>website_support</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 SUPPLIER</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> supplier_id</li>
+                        <li>supplier_name</li>
+                        <li>sales_name</li>
+                        <li>supplier_phone</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 LOCATION</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> location_id</li>
+                        <li>location_name</li>
+                        <li>floor_number</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 DEPARTMENT</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> department_id</li>
+                        <li>department_code</li>
+                        <li>department_name</li>
+                    </ul>
+                </details>
+
+                <div class="db-category">2. Mạng Logic (IPAM)</div>
+                <details>
+                    <summary>📄 VLAN</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> VLAN_ID</li>
+                        <li>TENVLAN</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 SUBNET</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> Subnet_ID</li>
+                        <li><span class="badge fk">FK</span> VLAN_ID</li>
+                        <li>DiaChiMang</li>
+                        <li>SubnetMask</li>
+                        <li>Gateway</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 IP_ADDRESS</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> IP_Address_id</li>
+                        <li><span class="badge fk">FK</span> Subnet_ID</li>
+                        <li>ip_value</li>
+                        <li>TRANGTHAI</li>
+                    </ul>
+                </details>
+
+                <div class="db-category">3. Thiết bị & Kết nối</div>
+                <details>
+                    <summary>📄 DEVICE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> device_id</li>
+                        <li><span class="badge fk">FK</span> device_type_id</li>
+                        <li><span class="badge fk">FK</span> vendor_id</li>
+                        <li><span class="badge fk">FK</span> supplier_id</li>
+                        <li><span class="badge fk">FK</span> location_id</li>
+                        <li>MAC_Address</li>
+                        <li>hostname</li>
+                        <li>Serial_Number</li>
+                        <li>device_status</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 INTERFACE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> interface_id</li>
+                        <li><span class="badge fk">FK</span> device_id</li>
+                        <li><span class="badge fk">FK</span> IP_Address_id</li>
+                        <li>interface_name</li>
+                        <li>MAC_Port</li>
+                        <li>Port_status</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 CONNECTION</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> connection_id</li>
+                        <li><span class="badge fk">FK</span> Port_start</li>
+                        <li><span class="badge fk">FK</span> Port_end</li>
+                        <li>Cable_type</li>
+                    </ul>
+                </details>
+
+                <div class="db-category">4. Vận hành & Lịch sử</div>
+                <details>
+                    <summary>📄 EMPLOYEE</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> employee_id</li>
+                        <li><span class="badge fk">FK</span> department_id</li>
+                        <li>employee_code</li>
+                        <li>employee_name</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 DEVICE_ALLOCATION</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> device_allocation_id</li>
+                        <li><span class="badge fk">FK</span> employee_id</li>
+                        <li><span class="badge fk">FK</span> device_id</li>
+                        <li>NgayGiao</li>
+                        <li>NgayThuHoi</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 MAINTENANCE_LOG</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> maintenance_log_id</li>
+                        <li><span class="badge fk">FK</span> device_id</li>
+                        <li>maintenance_date</li>
+                        <li>maintenance_content</li>
+                        <li>maintenance_employee</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>📄 IP_HISTORY</summary>
+                    <ul class="columns">
+                        <li><span class="badge pk">PK</span> ip_history_id</li>
+                        <li><span class="badge fk">FK</span> IP_Address_id</li>
+                        <li>MAC_Address</li>
+                        <li>ThoiGianCap</li>
+                        <li>ThoiGianThuHoi</li>
+                    </ul>
+                </details>
+
+            </div>
+        </aside>
+
+        <main>
+            <div class="panel">
+                <div class="panel-header">Nhập câu lệnh</div>
+                <textarea id="sqlInput" spellcheck="false">-- Ví dụ: Lấy thông tin Thiết bị, Vị trí, IP và Người sử dụng
+SELECT 
+    d.hostname AS [Tên Thiết Bị],
+    dt.type_name AS [Loại],
+    l.location_name AS [Vị trí],
+    i.interface_name AS [Cổng],
+    ip.ip_value AS [Địa chỉ IP],
+    e.employee_name AS [Người sử dụng],
+    d.device_status AS [Trạng thái]
+FROM DEVICE d
+JOIN DEVICE_TYPE dt ON d.device_type_id = dt.device_type_id
+JOIN LOCATION l ON d.location_id = l.location_id
+LEFT JOIN INTERFACE i ON d.device_id = i.device_id
+LEFT JOIN IP_ADDRESS ip ON i.IP_Address_id = ip.IP_Address_id
+LEFT JOIN DEVICE_ALLOCATION da ON d.device_id = da.device_id AND da.NgayThuHoi IS NULL
+LEFT JOIN EMPLOYEE e ON da.employee_id = e.employee_id;</textarea>
+            </div>
+
+            <div class="panel actions">
+                <div class="button-group">
+                    <button id="executeBtn">Thực thi</button>
+                    <button id="resetBtn" class="btn-secondary">Làm mới</button>
+                </div>
+                <span class="warning-text">Lưu ý: Chỉ hỗ trợ câu lệnh SELECT. Tránh lỗi xung đột IP, không được INSERT/UPDATE tại đây.</span>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">Kết quả</div>
+                <div id="loading">⏳ Đang xử lý truy vấn...</div>
+                <div id="tableContainer" style="overflow-x: auto;">
+                    <table id="resultTable">
+                        <thead id="resultHead"></thead>
+                        <tbody id="resultBody">
+                            <tr>
+                                <td style="text-align: center; color: #888; padding: 20px;">
+                                    Chưa có dữ liệu. Hãy nhập lệnh SQL và nhấn Thực thi.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
